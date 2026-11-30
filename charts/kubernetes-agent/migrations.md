@@ -11,7 +11,7 @@ the chart may be upgraded:
 
 ### Overview
 
-Version 4 of the Kubernetes agent removes the built-in NFS server. As a result, you cannot automatically upgrade from `v3` to `v4` if you are using the built-in NFS server persistence.
+Version 4 of the Kubernetes agent removes the built-in NFS server. As a result, you cannot automatically upgrade from `v3` to `v4` _if you are using the built-in NFS server persistence_.
 
 You can check if this is set by running the `helm get values RELEASE_NAME [flags]` and looking for
 
@@ -21,16 +21,65 @@ persistence:
     enabled: true
 ```
 
-To upgrade to `v4`, you will need to change to either the default, `ReadWriteOnce`, storage. Or change to a existing `ReadWriteMany` storage class.
+If you are using the NFS storage, you will need to change to either the default `ReadWriteOnce` storage class or change to a existing `ReadWriteMany` storage class.
+
+If you are already using either of those options, you can upgrade to `v4` with no changes required.
+
+#### Cluster default `ReadWriteOnce`
+
+When upgrading to `v4` and changing to the default `ReadWriteOnce` storage classs of the cluster, you need to set two chart values to `null` to revert them to the chart default:
+
+```yaml
+persistence.nfs.enabled: null
+persistence.accessModes: null
+```
+
+You can upgrade to `v4` and revert to default cluster storage by executing the following Helm command:
+
+```bash
+helm upgrade --rollback-on-failure \
+--namespace NAMESPACE \
+--version "4.*.*" \
+--reset-then-reuse-values \
+--set persistence.nfs.enabled=null \
+--set persistence.accessModes=null \
+RELEASE_NAME \
+oci://registry-1.docker.io/octopusdeploy/kubernetes-agent
+```
+
+#### Custom storage class
+
+When upgrading to `v4` and changing to a custom storage class, you need to change some chart values:
+
+```yaml
+persistence.nfs.enabled: null
+persistence.storageClassName: "STORAGE_CLASS_NAME"
+```
+
+This assumes your custom storage class supports the `ReadWriteMany` access mode. If not, then you need to set:
+
+```yaml
+persistence.accessModes: ["ReadWriteOnce"]
+```
+
+You can upgrade to `v4` and change to a custom storage class (supporting `ReadWriteMany`) by executing the following Helm command:
+
+```bash
+helm upgrade --rollback-on-failure \
+--namespace NAMESPACE \
+--version "4.*.*" \
+--reset-then-reuse-values \
+--set persistence.nfs.enabled=null \
+--set persistence.storageClassName="STORAGE_CLASS_NAME" \
+RELEASE_NAME \
+oci://registry-1.docker.io/octopusdeploy/kubernetes-agent
+```
 
 #### Automatic upgrades
 
+
 > [!IMPORTANT]  
-> Octopus Server will not automatically upgrade from a `v3` agent to `v4` if the NFS server is in use or the storage class cannot be determined.
-
-#### Manual upgrades
-
-TODO
+> Octopus Server 2027.1 will not automatically upgrade from a `v3` agent to `v4` if the NFS server is in use or the storage class cannot be determined.
 
 ## Version 2 --> 3
 
