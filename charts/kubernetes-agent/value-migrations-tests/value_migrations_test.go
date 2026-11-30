@@ -2,6 +2,7 @@ package value_migrations_tests
 
 import (
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/octopusdeploylabs/helm-migrate-values/pkg"
@@ -51,6 +52,20 @@ var migrationTestCases = []struct {
 		"v2-noStorageClassOrVolumeNames-initial.yaml",
 		"to-v3-noStorageClassOrVolumeNames-expected.yaml",
 	},
+	{
+		"fail migration from v3 to v4 with NFS enabled",
+		3,
+		4,
+		"v3-nfs-enabled-initial.yaml",
+		"to-v4-nfs-enabled-fail.txt",
+	},
+	{
+		"migration from v3 to v4 with NFS disabled by false value set",
+		3,
+		4,
+		"v3-nfs-disabled-with-false-value-initial.yaml",
+		"to-v4-nfs-disabled-with-false-value-expected.yaml",
+	},
 }
 
 func Test_ValuesMigrations_IntegrationTests(t *testing.T) {
@@ -61,16 +76,33 @@ func Test_ValuesMigrations_IntegrationTests(t *testing.T) {
 
 			config, err := loadConfigFromFile(tc.configPath)
 			req.NoError(err, "error loading config")
-			expected, err := loadConfigFromFile(tc.expectedPath)
-			req.NoError(err, "error loading expected values")
 
-			migrationsPath := "../value-migrations"
-			result, err := pkg.MigrateFromPath(config, tc.vFrom, &tc.vTo, migrationsPath, pkg.Logger{})
-			req.NoError(err, "error migrating values")
+			// if this is an explicit fail case
+			if strings.HasSuffix(tc.expectedPath, "fail.txt") {
+				//We are looking for the failure message in the migration error
+				errorText, err := loadStringDataFromFile(tc.expectedPath)
 
-			req.EqualValues(expected, result, "expected values do not match result")
+				_, err = executeMigration(config, tc.vFrom, tc.vTo)
+
+				req.Error(err, errorText)
+
+			} else {
+
+				expected, err := loadConfigFromFile(tc.expectedPath)
+
+				req.NoError(err, "error loading expected values")
+				result, err := executeMigration(config, tc.vFrom, tc.vTo)
+				req.NoError(err, "error migrating values")
+
+				req.EqualValues(expected, result, "expected values do not match result")
+			}
 		})
 	}
+}
+
+func executeMigration(config map[string]interface{}, vFrom int, vTo int) (map[string]interface{}, error) {
+	migrationsPath := "../value-migrations"
+	return pkg.MigrateFromPath(config, vFrom, &vTo, migrationsPath, pkg.Logger{})
 }
 
 func loadConfigFromFile(path string) (map[string]interface{}, error) {
@@ -85,4 +117,15 @@ func loadConfigFromFile(path string) (map[string]interface{}, error) {
 		return nil, err
 	}
 	return config, nil
+}
+
+func loadStringDataFromFile(path string) (*string, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+
+	text := string(data)
+
+	return &text, nil
 }

@@ -1,0 +1,5 @@
+persistence:
+  persistentVolumeReclaimPolicy: "Value"
+  nfs:
+    enabled: false
+    

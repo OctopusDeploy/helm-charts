@@ -77,7 +77,6 @@ oci://registry-1.docker.io/octopusdeploy/kubernetes-agent
 
 #### Automatic upgrades
 
-
 > [!IMPORTANT]  
 > Octopus Server 2027.1 will not automatically upgrade from a `v3` agent to `v4` if the NFS server is in use or the storage class cannot be determined.
 
