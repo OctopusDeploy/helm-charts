@@ -1,5 +1,13 @@
 # octopus-deploy
 
+## [1.20.0](https://github.com/OctopusDeploy/helm-charts/compare/octopus-deploy/1.19.0...octopus-deploy/1.20.0) (2026-12-01)
+
+
+### Features
+
+* update Octopus Server to 2027.0 ([00158a7](https://github.com/OctopusDeploy/helm-charts/commit/00158a7e55eac78f91add93e61feb325d88cf301))
+* update Octopus Server to 2027.0 ([#808](https://github.com/OctopusDeploy/helm-charts/issues/808)) ([4ba2c0b](https://github.com/OctopusDeploy/helm-charts/commit/4ba2c0b24fa8123763f3909721e6f90b88890d4d))
+
 ## 1.19.0
 
 ### Minor Changes
