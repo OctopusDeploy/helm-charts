@@ -1,0 +1,1 @@
+persistence.nfs.enabled is no longer supported as of v4. NFS-backed storage has been removed; switch to the default ReadWriteOnce storage or an existing ReadWriteMany storageClassName before upgrading. See migrations.md for details.

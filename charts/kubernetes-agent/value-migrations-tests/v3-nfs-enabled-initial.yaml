@@ -1,0 +1,6 @@
+persistence:
+  accessModes: ["ReadWriteMany"]
+  nfs:
+    enabled: true
+  watchdog:
+    enabled: true
