@@ -1,5 +1,16 @@
 # kubernetes-agent
 
+## [4.0.0](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/3.15.9...kubernetes-agent/4.0.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* Remove NFS Server as possible storage option ([#811](https://github.com/OctopusDeploy/helm-charts/issues/811))
+
+### Features
+
+* Remove NFS Server as possible storage option ([#811](https://github.com/OctopusDeploy/helm-charts/issues/811)) ([6dd5643](https://github.com/OctopusDeploy/helm-charts/commit/6dd5643c1b21eafdde518ead8d311a911739ef0d))
+
 ## [4.0.0-rc.2](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.0-rc.1...kubernetes-agent/4.0.0-rc.2) (2026-12-02)
 
 
