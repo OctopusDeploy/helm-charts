@@ -1,11 +1,37 @@
 # kubernetes-agent
 
+## [4.0.0-rc.2](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.0-rc.1...kubernetes-agent/4.0.0-rc.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* Add v4 values migration and update migration documentation ([#807](https://github.com/OctopusDeploy/helm-charts/issues/807)) ([af496bb](https://github.com/OctopusDeploy/helm-charts/commit/af496bb56ddc1e8ff1f19b1868a38ca94b68b1c3))
+
+## [4.0.0-rc.1](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.0-rc.0...kubernetes-agent/4.0.0-rc.1) (2026-11-27)
+
+
+### Bug Fixes
+
+* update Kubernetes Monitor to 0.48.0 ([#803](https://github.com/OctopusDeploy/helm-charts/issues/803)) ([941e12a](https://github.com/OctopusDeploy/helm-charts/commit/941e12a7da05a254f5f87fddd59cc16286c9e9e1))
+
+## [4.0.0-rc.0](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/3.15.8...kubernetes-agent/4.0.0-rc.0) (2026-11-25)
+
+
+### �  BREAKING CHANGES
+
+* Remove NFS Server as possible storage option ([#790](https://github.com/OctopusDeploy/helm-charts/issues/790))
+
+### Features
+
+* Remove NFS Server as possible storage option ([#790](https://github.com/OctopusDeploy/helm-charts/issues/790)) ([e659dbc](https://github.com/OctopusDeploy/helm-charts/commit/e659dbccdce1df14c1c75c77b72b9942f4812077))
+
 ## [3.15.9](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/3.15.8...kubernetes-agent/3.15.9) (2026-11-26)
 
 
 ### Bug Fixes
 
 * update Kubernetes Monitor to 0.48.0 ([#803](https://github.com/OctopusDeploy/helm-charts/issues/803)) ([941e12a](https://github.com/OctopusDeploy/helm-charts/commit/941e12a7da05a254f5f87fddd59cc16286c9e9e1))
+
 
 ## 3.15.8
 

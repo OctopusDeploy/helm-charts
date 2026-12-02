@@ -7,6 +7,79 @@ the chart may be upgraded:
 * Minor upgrade (\*.1.\*) - backwards compatible enhancement, upgrade can be executed without additional changes (new version adds new capabilities)
 * Major upgrade (1.\*.\*) - breaking-change (eg Values file structure changes), will require user-input to perform upgrade
 
+## Version 3 --> 4
+
+### Overview
+
+Version 4 of the Kubernetes agent removes the built-in NFS server. As a result, you cannot automatically upgrade from `v3` to `v4` _if you are using the built-in NFS server persistence_.
+
+You can check if this is set by running the `helm get values RELEASE_NAME [flags]` and looking for
+
+```yaml
+persistence:
+  nfs:
+    enabled: true
+```
+
+If you are using the NFS storage, you will need to change to either the default `ReadWriteOnce` storage class or change to a existing `ReadWriteMany` storage class.
+
+If you are already using either of those options, you can upgrade to `v4` with no changes required.
+
+#### Cluster default `ReadWriteOnce`
+
+When upgrading to `v4` and changing to the default `ReadWriteOnce` storage classs of the cluster, you need to set two chart values to `null` to revert them to the chart default:
+
+```yaml
+persistence.nfs.enabled: null
+persistence.accessModes: null
+```
+
+You can upgrade to `v4` and revert to default cluster storage by executing the following Helm command:
+
+```bash
+helm upgrade --rollback-on-failure \
+--namespace NAMESPACE \
+--version "4.*.*" \
+--reset-then-reuse-values \
+--set persistence.nfs.enabled=null \
+--set persistence.accessModes=null \
+RELEASE_NAME \
+oci://registry-1.docker.io/octopusdeploy/kubernetes-agent
+```
+
+#### Custom storage class
+
+When upgrading to `v4` and changing to a custom storage class, you need to change some chart values:
+
+```yaml
+persistence.nfs.enabled: null
+persistence.storageClassName: "STORAGE_CLASS_NAME"
+```
+
+This assumes your custom storage class supports the `ReadWriteMany` access mode. If not, then you need to set:
+
+```yaml
+persistence.accessModes: ["ReadWriteOnce"]
+```
+
+You can upgrade to `v4` and change to a custom storage class (supporting `ReadWriteMany`) by executing the following Helm command:
+
+```bash
+helm upgrade --rollback-on-failure \
+--namespace NAMESPACE \
+--version "4.*.*" \
+--reset-then-reuse-values \
+--set persistence.nfs.enabled=null \
+--set persistence.storageClassName="STORAGE_CLASS_NAME" \
+RELEASE_NAME \
+oci://registry-1.docker.io/octopusdeploy/kubernetes-agent
+```
+
+#### Automatic upgrades
+
+> [!IMPORTANT]  
+> Octopus Server 2027.1 will not automatically upgrade from a `v3` agent to `v4` if the NFS server is in use or the storage class cannot be determined.
+
 ## Version 2 --> 3
 
 ### Overview
@@ -21,10 +94,10 @@ A side-effect of the change is that by default, the v3 agent no longer scales ho
 
 The changes to the `values.yaml` file are the following additions:
 
-| Value name | Value | Comment |
-|--|--|--|
-| `persistence.nfs.enabled` | `false` | Indicates if the NFS pod should be used |
-| `persistence.accessModes` | `["ReadWriteOnce"]` | Sets the access mode used for the PVC |
+| Value name                | Value               | Comment                                 |
+| ------------------------- | ------------------- | --------------------------------------- |
+| `persistence.nfs.enabled` | `false`             | Indicates if the NFS pod should be used |
+| `persistence.accessModes` | `["ReadWriteOnce"]` | Sets the access mode used for the PVC   |
 
 Kubernetes agents upgraded via Octopus Server will automatically continue to use the existing NFS-backed storage with no changes.
 
@@ -53,22 +126,22 @@ v1 to v2.
 
 The following value must be set during the upgrade:
 
-| Value name | Value | Comment |
-|--|--|--|
-|agent.deploymentTarget.enabled | true | Specifies the helm install should act as a deployment target (not worker) |
+| Value name                     | Value | Comment                                                                   |
+| ------------------------------ | ----- | ------------------------------------------------------------------------- |
+| agent.deploymentTarget.enabled | true  | Specifies the helm install should act as a deployment target (not worker) |
 
 The following data items have been moved or renamed; data types, and content remain unchanged:
 
-| From                                        | To                                                                  | Comment                                               |
-|---------------------------------------------|---------------------------------------------------------------------|-------------------------------------------------------|
-| agent.targetName                            | agent.name                                                          | Generalised name, as may be worker or target          |
-| agent.targetEnvironments                    | agent.deploymentTarget.initial.environments                         | N/A                                                   |
-| agent.defaultNamespace                      | agent.deploymentTarget.initial.defaultNamespace                     | May be unset - can be ignored if null                 |
-| agent.targetRoles                           | agent.deploymentTarget.initial.tags                                 | In 2024.3 target roles have been replaced with 'tags' |
-| agent.targetTenantTags                      | agent.deploymentTarget.initial.tenantTag                            | May be unset - can be ignored if null.                |
-| agent.targetTenants                         | agent.deploymentTarget.initial.tenants                              | May be unset - can be ignored if null.                |
+| From                                        | To                                                                        | Comment                                               |
+| ------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------- |
+| agent.targetName                            | agent.name                                                                | Generalised name, as may be worker or target          |
+| agent.targetEnvironments                    | agent.deploymentTarget.initial.environments                               | N/A                                                   |
+| agent.defaultNamespace                      | agent.deploymentTarget.initial.defaultNamespace                           | May be unset - can be ignored if null                 |
+| agent.targetRoles                           | agent.deploymentTarget.initial.tags                                       | In 2024.3 target roles have been replaced with 'tags' |
+| agent.targetTenantTags                      | agent.deploymentTarget.initial.tenantTag                                  | May be unset - can be ignored if null.                |
+| agent.targetTenants                         | agent.deploymentTarget.initial.tenants                                    | May be unset - can be ignored if null.                |
 | agent.targetTenantedDeploymentParticipation | agent.deploymentTarget.initial.<br/>targetTenantedDeploymentParticipation | May be unset - can be ignored if null.                |
-| scriptPods.image                      | scriptPods.deploymentTarget.image                                   | Child fields are unchanged                            |
+| scriptPods.image                            | scriptPods.deploymentTarget.image                                         | Child fields are unchanged                            |
 
 ### Steps
 

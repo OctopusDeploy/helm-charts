@@ -1,0 +1,8 @@
+{{- if .persistence.nfs.enabled }}
+{{- fail "persistence.nfs.enabled is no longer supported as of v4. NFS-backed storage has been removed; switch to the default ReadWriteOnce storage or an existing ReadWriteMany storageClassName before upgrading. See migrations.md for details." }}
+{{- end }}
+persistence:
+  {{/* Remove this  key as it was only used for the NFS server */}}
+  persistentVolumeReclaimPolicy: null
+  {{/* Remove the NFS key as it no longer exists */}}
+  nfs: null
