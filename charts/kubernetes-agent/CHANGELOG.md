@@ -1,5 +1,12 @@
 # kubernetes-agent
 
+## [4.0.0-rc.2](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.0-rc.1...kubernetes-agent/4.0.0-rc.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* Add v4 values migration and update migration documentation ([#807](https://github.com/OctopusDeploy/helm-charts/issues/807)) ([af496bb](https://github.com/OctopusDeploy/helm-charts/commit/af496bb56ddc1e8ff1f19b1868a38ca94b68b1c3))
+
 ## [4.0.0-rc.1](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.0-rc.0...kubernetes-agent/4.0.0-rc.1) (2026-11-27)
 
 
