@@ -9,10 +9,7 @@
   "packages": {
     "charts/kubernetes-agent": {
       "component": "kubernetes-agent",
-      "package-name": "kubernetes-agent",
-      "prerelease-type": "rc.0",
-      "prerelease": false,
-      "versioning": "default"
+      "package-name": "kubernetes-agent"
     },
     "charts/octopus-deploy": {
       "component": "octopus-deploy",
