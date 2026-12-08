@@ -1,0 +1,23 @@
+suite: "Script Pod Configuration"
+templates:
+  - templates/validations.yaml
+tests:
+  - it: "Should fail when persistence.nfs.enabled is true"
+    set:
+      persistence:
+        nfs:
+          enabled: true
+    asserts:
+      - failedTemplate:
+          errorPattern: "persistence.nfs.enabled is no longer supported as of v4."
+  - it: "Should not fail when persistence.nfs.enabled is false"
+    set:
+      persistence:
+        nfs:
+          enabled: false
+    asserts:
+      - notFailedTemplate: {}
+  - it: "Should not fail when there is no NFS node"
+    asserts:
+      - notFailedTemplate: {}
+          
