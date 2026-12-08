@@ -44,7 +44,7 @@ The Kubernetes monitor is optionally installed alongside the Kubernetes agent, [
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Octopus Deploy | <support@octopus.com> | <https://octopus.com> |
 
