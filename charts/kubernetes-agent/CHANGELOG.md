@@ -1,5 +1,12 @@
 # kubernetes-agent
 
+## [4.0.1](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.0...kubernetes-agent/4.0.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* Fix NFS validation when no persistence node is found ([#816](https://github.com/OctopusDeploy/helm-charts/issues/816)) ([749def0](https://github.com/OctopusDeploy/helm-charts/commit/749def02d3052b218ff8cba26e6c63eeae7453bb))
+
 ## [4.0.0](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/3.15.9...kubernetes-agent/4.0.0) (2026-12-02)
 
 
