@@ -66,6 +66,13 @@ var migrationTestCases = []struct {
 		"v3-nfs-disabled-with-false-value-initial.yaml",
 		"to-v4-nfs-disabled-with-false-value-expected.yaml",
 	},
+	{
+		"migration from v3 to v4 with NFS disabled with no value set (values.yaml defaults)",
+		3,
+		4,
+		"v3-nfs-disabled-with-no-value-initial.yaml",
+		"to-v4-nfs-disabled-with-no-value-expected.yaml",
+	},
 }
 
 func Test_ValuesMigrations_IntegrationTests(t *testing.T) {
