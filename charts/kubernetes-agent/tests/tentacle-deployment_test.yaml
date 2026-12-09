@@ -176,7 +176,7 @@ tests:
       asserts:
           - equal:
                 path: spec.template.spec.containers[0].image
-                value: "octopusdeploy/kubernetes-agent-tentacle:12.3.4638-bullseye-slim"
+                value: "octopusdeploy/kubernetes-agent-tentacle:16.0.5096-bullseye-slim"
 
     - it: "sets custom spec properly"
       set:

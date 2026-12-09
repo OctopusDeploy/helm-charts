@@ -43,13 +43,19 @@
 
 * Remove NFS Server as possible storage option ([#790](https://github.com/OctopusDeploy/helm-charts/issues/790)) ([e659dbc](https://github.com/OctopusDeploy/helm-charts/commit/e659dbccdce1df14c1c75c77b72b9942f4812077))
 
+## [3.16.0](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/3.15.9...kubernetes-agent/3.16.0) (2026-12-09)
+
+
+### Features
+
+* Update kubernetes-agent-tentacle to 16.0.5096 ([#818](https://github.com/OctopusDeploy/helm-charts/issues/818)) ([7976563](https://github.com/OctopusDeploy/helm-charts/commit/79765633a27feef154fdfc9696a40178488cf0a4))
+
 ## [3.15.9](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/3.15.8...kubernetes-agent/3.15.9) (2026-11-26)
 
 
 ### Bug Fixes
 
 * update Kubernetes Monitor to 0.48.0 ([#803](https://github.com/OctopusDeploy/helm-charts/issues/803)) ([941e12a](https://github.com/OctopusDeploy/helm-charts/commit/941e12a7da05a254f5f87fddd59cc16286c9e9e1))
-
 
 ## 3.15.8
 
