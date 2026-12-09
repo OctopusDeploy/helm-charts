@@ -1,5 +1,12 @@
 # kubernetes-agent
 
+## [4.1.0](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.1...kubernetes-agent/4.1.0) (2026-12-09)
+
+
+### Features
+
+* Update kubernetes-agent-tentacle to 16.0.5096 ([#818](https://github.com/OctopusDeploy/helm-charts/issues/818)) ([7976563](https://github.com/OctopusDeploy/helm-charts/commit/79765633a27feef154fdfc9696a40178488cf0a4))
+
 ## [4.0.1](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.0...kubernetes-agent/4.0.1) (2026-12-08)
 
 
