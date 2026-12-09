@@ -17,4 +17,4 @@ dependencies:
 type: application
 version: "3.15.9"
 # This version number should be the same as the agent.image.tag value as this is the primary application version
-appVersion: "12.3.4638"
+appVersion: "16.0.5096"
