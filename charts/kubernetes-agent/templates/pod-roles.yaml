@@ -13,9 +13,9 @@ rules:
   - apiGroups:
       - '*'
     resources:
-      - ['namespaces']
+      - 'namespaces'
     verbs:
-      - ['get']
+      - 'get'
 {{- end }}
 {{- end -}}
 
