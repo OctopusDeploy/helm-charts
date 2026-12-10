@@ -9,13 +9,13 @@ rules:
 {{- if $overrideRules }}
 {{ $overrideRules | nindent 2 }}
 {{- else }}
-  # Wildcards grant broad namespace-level access; consider scoping to specific resources if worker pods have well-defined permission requirements
+  # We have a simple GET permission on namespaces so worker scripts can only GET the local namespace, no other permissions are assigned
   - apiGroups:
-      - '*'
+      - ''
     resources:
-      - '*'
+      - 'namespaces'
     verbs:
-      - '*'
+      - 'get'
 {{- end }}
 {{- end -}}
 

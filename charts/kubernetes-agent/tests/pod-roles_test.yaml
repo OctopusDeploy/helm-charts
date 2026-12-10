@@ -10,10 +10,11 @@ tests:
         path: rules
         content:
           apiGroups:
-            - '*'
-          resources: [ "*" ]
-          verbs: [ "*" ]
-        documentIndex: 0
+            - ''
+          resources: 
+            - "namespaces"
+          verbs: 
+            - "get"
 
 - it: "worker role is not created if worker is disabled"
   set:
