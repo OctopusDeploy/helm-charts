@@ -27,7 +27,7 @@
 ### ⚠ BREAKING CHANGES
 
 * Remove NFS Server as possible storage option ([#811](https://github.com/OctopusDeploy/helm-charts/issues/811))
-* Changed default Worker role permissions to limit what actions can be performed in the host cluster
+* Changed default Worker role permissions to limit what actions can be performed in the host cluster ([#823](https://github.com/OctopusDeploy/helm-charts/issues/823)) ([c2355a3](https://github.com/OctopusDeploy/helm-charts/commit/c2355a3a98c4608a4517e81f3bb8ebad20e6b984))
 
 
 ### Features
