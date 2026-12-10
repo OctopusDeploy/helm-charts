@@ -7,6 +7,10 @@
 
 * Constrain default Worker script pod permissions ([#823](https://github.com/OctopusDeploy/helm-charts/issues/823)) ([c2355a3](https://github.com/OctopusDeploy/helm-charts/commit/c2355a3a98c4608a4517e81f3bb8ebad20e6b984))
 
+Changes the default Worker script pod permissions to only allow `get namespaces` on the containing/release namespace. The previous permissions were overly broad and allowed for undesirable interactions.
+
+If you require custom permissions, the `scriptPods.workerRoleRules` value overrides these new default permissions.
+
 ## [4.1.0](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/4.0.1...kubernetes-agent/4.1.0) (2026-12-09)
 
 
