@@ -10,7 +10,7 @@ tests:
         path: rules
         content:
           apiGroups:
-            - '*'
+            - ''
           resources: 
             - "namespaces"
           verbs: 
