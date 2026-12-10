@@ -11,7 +11,7 @@ rules:
 {{- else }}
   # We have a simple GET permission on namespaces so worker scripts can only GET the local namespace, no other permissions are assigned
   - apiGroups:
-      - '*'
+      - ''
     resources:
       - 'namespaces'
     verbs:
