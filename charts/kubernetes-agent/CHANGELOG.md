@@ -1,5 +1,12 @@
 # kubernetes-agent
 
+## [3.16.1](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/3.16.0...kubernetes-agent/3.16.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* update Kubernetes Monitor to 0.50.0 ([#825](https://github.com/OctopusDeploy/helm-charts/issues/825)) ([23a5573](https://github.com/OctopusDeploy/helm-charts/commit/23a5573d83a2fcfa2e157b289af398438d0e509d))
+
 ## [3.16.0](https://github.com/OctopusDeploy/helm-charts/compare/kubernetes-agent/3.15.9...kubernetes-agent/3.16.0) (2026-12-09)
 
 
