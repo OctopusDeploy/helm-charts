@@ -1,6 +1,6 @@
 dependencies:
 - name: kubernetes-monitor-chart
   repository: oci://docker.io/octopusdeploy
-  version: 0.50.0
-digest: sha256:5d53b21a851168032d430993c6a29e61ad3c91927d3e5244c56a2a6885027cab
-generated: "2026-12-15T16:28:52.798809+10:00"
+  version: 0.51.0
+digest: sha256:d5f9ff38e43b5d54ba5cd8bf2961c8abf31b28773e7bf7a0fab9f09d2b49edef
+generated: "2026-12-17T16:51:15.406463+10:00"
