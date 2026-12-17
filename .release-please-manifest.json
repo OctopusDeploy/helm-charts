@@ -1,4 +1,4 @@
 {
-  "charts/kubernetes-agent": "3.16.1",
+  "charts/kubernetes-agent": "3.16.2",
   "charts/octopus-deploy": "1.20.0"
 }
