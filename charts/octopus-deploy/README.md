@@ -83,6 +83,31 @@ octopus:
     failureThreshold: 90
 ```
 
+### Hardened Image
+
+Octopus Server is also published as a hardened image, [octopusdeploy/hardened-octopusdeploy](https://hub.docker.com/r/octopusdeploy/hardened-octopusdeploy). It has no shell or package manager, and runs as a non-root user.
+
+To use it, set `image.hardened`. The hardened image is only published with full version tags, so set `image.tag` as well:
+
+```yaml
+octopus:
+  image:
+    hardened: true
+    tag: <Octopus Server version>
+  podSecurityContext:
+    fsGroup: 1001
+```
+
+The hardened image runs as user `1001`, so the volumes must be writable by that user. On most storage classes, setting `podSecurityContext.fsGroup` does this.
+
+Setting `image.hardened` also changes the following:
+
+- The health probes use Octopus Server's built-in health check instead of `bash` and `curl`, which the hardened image doesn't have.
+- Docker-in-Docker is turned off and the container doesn't run in privileged mode, whatever `enableDockerInDocker` is set to. [Execution containers](https://octopus.com/docs/deployment-process/execution-containers-for-workers) are not available on the built-in worker.
+- The server log volume is mounted at `/Octopus/.octopus/OctopusServer/Server/Logs`.
+
+If you pull the hardened image from your own registry, set `image.repository` to it and keep `image.hardened` set to `true`.
+
 ### Custom Certificate Authorities
 
 If Octopus Server connects to services that use certificates it doesn't trust by default, such as an internal package feed, Git repository or LDAP server, add the certificate authorities that issued them to `customCertificateAuthorities`.

@@ -55,6 +55,58 @@ app.kubernetes.io/component: octopus-server
 {{- end -}}
 
 {{/*
+The Octopus server image repository
+*/}}
+{{- define "octopus.image.repository" -}}
+{{- default (ternary "octopusdeploy/hardened-octopusdeploy" "octopusdeploy/octopusdeploy" .Values.octopus.image.hardened) .Values.octopus.image.repository -}}
+{{- end -}}
+
+{{/*
+Returns "true" if Docker-in-Docker is enabled. The hardened image has no Docker daemon.
+*/}}
+{{- define "octopus.dockerInDockerEnabled" -}}
+{{- if and .Values.octopus.enableDockerInDocker (not .Values.octopus.image.hardened) -}}
+true
+{{- end -}}
+{{- end -}}
+
+{{/*
+The directory Octopus Server writes its logs to. The hardened image keeps its configuration, and so its logs, under
+/Octopus/.octopus unless OCTOPUS_SERVER_CONFIGURATION_DIRECTORY says otherwise.
+*/}}
+{{- define "octopus.serverLogDirectory" -}}
+{{- if .Values.octopus.image.hardened -}}
+{{ default "/Octopus/.octopus" .Values.octopus.serverConfigurationDirectory }}/OctopusServer/Server/Logs
+{{- else -}}
+/home/octopus/.octopus/OctopusServer/Server/Logs
+{{- end -}}
+{{- end -}}
+
+{{/*
+The command for a probe that pings the Octopus Server node. A draining node, or one in maintenance mode, responds with
+418 and is still healthy. The hardened image has no shell or curl, so it uses Octopus Server's own health check, which
+makes the same request.
+*/}}
+{{- define "octopus.pingProbeCommand" -}}
+{{- if .Values.octopus.image.hardened -}}
+- /Octopus/Octopus.Server
+- container-healthcheck
+{{- else -}}
+- /bin/bash
+- -c
+- URL=http://localhost:8080; response=$(/usr/bin/curl -k $URL/api/octopusservernodes/ping --write-out %{http_code} --silent --output /dev/null); /usr/bin/test "$response" -ge 200 && /usr/bin/test "$response" -le 299 || /usr/bin/test "$response" -eq 418
+{{- end -}}
+{{- end -}}
+
+{{/*
+The timeout for a probe that pings the Octopus Server node. The hardened image's health check starts a process, allows
+the request 10 seconds and retries if it is rate limited, so it needs longer than curl does.
+*/}}
+{{- define "octopus.pingProbeTimeoutSeconds" -}}
+{{- ternary 15 5 .Values.octopus.image.hardened -}}
+{{- end -}}
+
+{{/*
 The name of the service account to use
 */}}
 {{- define "octopus.serviceAccountName" -}}
