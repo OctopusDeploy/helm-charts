@@ -67,6 +67,128 @@ tests:
           value: 90
         documentIndex: 0
 
+  - it: uses the standard image and curl probes by default
+    values:
+      - ./values/required.yaml
+    asserts:
+      - matchRegex:
+          path: spec.template.spec.containers[0].image
+          pattern: "^octopusdeploy/octopusdeploy:"
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].securityContext.privileged
+          value: true
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.exec.command[0]
+          value: /bin/bash
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].startupProbe.exec.command[0]
+          value: /bin/bash
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.exec.command[0]
+          value: /bin/bash
+        documentIndex: 0
+      - notExists:
+          path: spec.template.spec.containers[0].startupProbe.timeoutSeconds
+        documentIndex: 0
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: server-log-volume
+            mountPath: /home/octopus/.octopus/OctopusServer/Server/Logs
+        documentIndex: 0
+
+  - it: hardened image uses probes that need no shell
+    values:
+      - ./values/required.yaml
+    set:
+      octopus.image.hardened: true
+      octopus.image.tag: 2027.0.13656
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: octopusdeploy/hardened-octopusdeploy:2027.0.13656
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.exec.command
+          value:
+            - /Octopus/Octopus.Server
+            - container-healthcheck
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].startupProbe.exec.command
+          value:
+            - /Octopus/Octopus.Server
+            - container-healthcheck
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].startupProbe.timeoutSeconds
+          value: 15
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].startupProbe.failureThreshold
+          value: 30
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet
+          value:
+            path: /api/serverstatus/hosted/internal
+            port: web
+        documentIndex: 0
+      - notExists:
+          path: spec.template.spec.containers[0].readinessProbe.exec
+        documentIndex: 0
+
+  - it: hardened image does not run privileged, even when enableDockerInDocker is true
+    values:
+      - ./values/required.yaml
+    set:
+      octopus.image.hardened: true
+      octopus.enableDockerInDocker: true
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].securityContext.privileged
+        documentIndex: 0
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: DISABLE_DIND
+            value: "Y"
+        documentIndex: 0
+
+  - it: hardened image mounts the server log volume where the image writes its logs
+    values:
+      - ./values/required.yaml
+    set:
+      octopus.image.hardened: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: server-log-volume
+            mountPath: /Octopus/.octopus/OctopusServer/Server/Logs
+        documentIndex: 0
+
+  - it: hardened image can be pulled from another repository
+    values:
+      - ./values/required.yaml
+    set:
+      octopus.image.hardened: true
+      octopus.image.repository: registry.example.com/hardened-octopusdeploy
+      octopus.image.tag: 2027.0.13656
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: registry.example.com/hardened-octopusdeploy:2027.0.13656
+        documentIndex: 0
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.exec.command[0]
+          value: /Octopus/Octopus.Server
+        documentIndex: 0
+
   - it: acceptEula converts true to Y 
     values: 
       - ./values/required.yaml
